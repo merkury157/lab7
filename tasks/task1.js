@@ -1,13 +1,21 @@
-"Ваша функція повинна робити GET-запит до вказаного URL і отримати дані."
-"Поверніть дані користувачів у форматі масиву"
-"Дані мають включати такі поля, як id та name."
+async function fetchUsers() {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/users');
+    
+    if (!response.ok) {
+      throw new Error('Failed to fetch users');
+    }
 
-"https://jsonplaceholder.typicode.com/users - адреса куди робити запит"
+    const users = await response.json();
+    
+    return users.map(user => ({ id: user.id, name: user.name }));
 
-function fetchUsers() {
-  // Ваш код
+  } catch (error) {
+    console.error('Error:', error);
+    return [];
+  }
 }
 
-console.log(fetchUsers())
+console.log(fetchUsers());
 
 module.exports = fetchUsers;
